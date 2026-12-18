@@ -1,0 +1,673 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Woodies Furniture</title>
+<meta name="claude:search" content="Luxury furniture showroom homepage with live 3D models of sofas, beds and wedding sets. Rotate pieces, customise a sofa's size, fabric and legs, and browse collections. Dark brown, cream and gold design. Also: furniture store website, 3D showroom landing page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Woodies Furniture: luxury sofas, bedroom and wedding furniture, plus custom-made pieces built to your size, design, material and colour. Visit our showroom.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  /* layout: full-screen 3D room hero, then alternating light and night bands */
+  --cream:#F3EBDD; --gold:#C79A4B; --gold-soft:#E2C48A; --orange:#F59A1B;
+  --night:#1B1613; --night-2:#120E0B; --on-night:#F3EBDD; --on-night-2:#B9A993;
+  --bg:#F3EBDD; --bg-2:#E8DCC6; --ink:#2A211B; --ink-2:#64554A; --line:rgba(59,42,32,.18);
+  --card:#FBF7EF; --accent:#85601F; --stage-1:#FCF8EF; --stage-2:#DECFB6;
+  --hh:76px; --bar:38px; --ease:cubic-bezier(.2,.7,.2,1);
+  --display:"Bodoni Moda","Didot","Times New Roman",serif; --body:"Jost","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#171210; --bg-2:#1F1814; --ink:#F0E7D8; --ink-2:#B8A896; --line:rgba(240,231,216,.14);
+  --card:#241C17; --accent:#D8AE63; --stage-1:#3A2E25; --stage-2:#1A1410; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#171210; --bg-2:#1F1814; --ink:#F0E7D8; --ink-2:#B8A896; --line:rgba(240,231,216,.14);
+  --card:#241C17; --accent:#D8AE63; --stage-1:#3A2E25; --stage-2:#1A1410; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--night);z-index:70}
+img,canvas,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:#1b1613;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:8px}
+.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.section{padding-block:clamp(4.5rem,9vw,8.5rem);position:relative;overflow:hidden}
+.band-alt{background:var(--bg-2)}
+.band-night{background:var(--night);color:var(--on-night)}
+.band-night .muted{color:var(--on-night-2)}
+.muted{color:var(--ink-2)}
+.eyebrow{display:inline-flex;align-items:center;gap:.9rem;font-size:.74rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem}
+.eyebrow::before{content:"";width:38px;height:1px;background:currentColor}
+.band-night .eyebrow,.hero .eyebrow{color:var(--gold-soft)}
+h2{font:400 clamp(2.1rem,4.6vw,3.9rem)/1.06 var(--display);letter-spacing:-.01em;text-wrap:balance}
+h2 em,h1 em{font-style:italic;color:var(--accent)}
+.band-night h2 em,.hero h1 em{color:var(--gold-soft)}
+.lead{font-size:clamp(1.02rem,1.4vw,1.18rem);font-weight:300;max-width:56ch;margin-top:1.3rem}
+.sec-head{max-width:760px;margin-bottom:clamp(2.2rem,5vw,4rem)}
+.sec-head.center{margin-inline:auto;text-align:center}.sec-head.center .lead{margin-inline:auto}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;padding:1rem 1.9rem;border:1px solid var(--gold);border-radius:2px;font-size:.82rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;overflow:hidden;isolation:isolate;transition:color .4s var(--ease),border-color .4s,transform .3s var(--ease);will-change:transform}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn-gold{background:var(--gold);color:#1b1613}
+.btn-gold::before{background:var(--cream)}
+.btn-gold:hover::before{transform:translateY(0)}
+.btn-line{color:inherit}
+.btn-line:hover{color:#1b1613}.btn-line:hover::before{transform:translateY(0)}
+.btn svg{width:16px;height:16px}
+.arrow-link{display:inline-flex;align-items:center;gap:.6rem;font-size:.78rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.arrow-link i{display:block;width:30px;height:1px;background:currentColor;position:relative;transition:width .4s var(--ease)}
+.arrow-link i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
+[data-card]:hover .arrow-link i,.arrow-link:hover i{width:48px}
+
+/* announcement + header */
+.topbar{background:var(--night);color:#E6D3A8;text-align:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;height:var(--bar);display:flex;align-items:center;justify-content:center;gap:1rem;padding-inline:14px;white-space:nowrap;overflow:hidden}
+.topbar b{color:var(--gold);font-weight:400}
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;height:var(--hh);margin-bottom:calc(var(--hh)*-1);color:var(--on-night);transition:background .4s,box-shadow .4s,height .4s}
+.site-header.scrolled{background:rgba(24,19,16,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(226,196,138,.18)}
+.site-header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1.4rem}
+.logo{display:block;width:158px;color:var(--on-night)}
+.logo svg{display:block;width:100%;height:auto}
+.nav{display:flex;gap:clamp(1.2rem,2.2vw,2.4rem)}
+.nav a{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;position:relative;padding-block:.4rem;color:#EFE4D0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr-actions{display:flex;align-items:center;gap:.8rem}
+.btn-wa{padding:.7rem 1.2rem;font-size:.74rem;color:var(--on-night)}
+.burger{display:none;width:44px;height:44px;border:1px solid rgba(226,196,138,.45);border-radius:50%;background:transparent;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:1.5px;background:var(--on-night);transition:transform .4s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:26px}
+.menu-open .burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--night-2);color:var(--on-night);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hh) + 2rem) max(28px,env(safe-area-inset-left,0px)) 3rem;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--ease),visibility 0s .7s}
+.menu-open .mnav{clip-path:inset(0);visibility:visible;transition:clip-path .7s var(--ease)}
+.mnav a.m-link{font:400 clamp(2rem,9vw,3.2rem)/1.25 var(--display);display:block;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s var(--ease);transition-delay:0s}
+.menu-open .mnav a.m-link{opacity:1;transform:none;transition-delay:calc(.12s + var(--i)*.06s)}
+.mnav .m-foot{margin-top:2rem;color:var(--on-night-2);font-size:.9rem}
+html.menu-open{overflow:hidden}
+@media (max-width:1060px){.nav,.hdr-actions .btn-wa span{display:none}.burger{display:block}.btn-wa{padding:.7rem;border-radius:50%;width:44px;height:44px}}
+
+/* hero */
+.hero{position:relative;min-height:max(640px,calc(100svh - var(--bar)));background:#17110d;color:#F3EBDD;overflow:hidden;isolation:isolate}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y;cursor:grab;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,10,7,.86) 0%,rgba(16,10,7,.5) 40%,rgba(16,10,7,0) 70%),linear-gradient(0deg,rgba(16,10,7,.6),transparent 28%)}
+.hero-glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,45%),rgba(226,196,138,.16),transparent 70%)}
+.hero-copy{position:relative;z-index:2;min-height:inherit;display:flex;align-items:center;padding-block:calc(var(--hh) + 2.5rem) 6rem;pointer-events:none}
+.hero-copy a,.hero-copy button{pointer-events:auto}
+.hero-in{max-width:640px}
+.hero h1{font:400 clamp(2.5rem,6.2vw,5.6rem)/1.02 var(--display);letter-spacing:-.015em;margin-bottom:1.5rem}
+.line{display:block;overflow:hidden;padding-bottom:.1em}.line>span{display:inline-block}
+.hero p.sub{font-size:clamp(1.02rem,1.5vw,1.25rem);font-weight:300;max-width:46ch;color:#E6DAC6;margin-bottom:2.2rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.9rem}
+.hero-tag{position:absolute;z-index:2;right:max(18px,env(safe-area-inset-right,0px));bottom:2rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#D9C8A8;display:flex;align-items:center;gap:.7rem;pointer-events:none}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(199,154,75,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(199,154,75,0)}100%{box-shadow:0 0 0 0 rgba(199,154,75,0)}}
+.scroll-cue{position:absolute;z-index:2;left:max(18px,env(safe-area-inset-left,0px));bottom:1.6rem;width:1px;height:54px;background:rgba(243,235,221,.25);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-100%;width:1px;height:100%;background:var(--gold);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
+.hero-fallback{display:none;position:absolute;right:6%;bottom:12%;width:min(620px,70%);z-index:0}
+.no3d .hero-fallback{display:block}
+@media (max-width:900px){
+  .hero-copy{align-items:flex-start;padding-block:calc(var(--hh) + 1.6rem) 2rem}
+  .hero::after{background:linear-gradient(180deg,rgba(16,10,7,.88) 0%,rgba(16,10,7,.55) 46%,rgba(16,10,7,0) 70%)}
+  .hero-tag{display:none}
+}
+
+/* stages, cards */
+.stage{background:radial-gradient(110% 85% at 50% 28%,var(--stage-1),var(--stage-2));position:relative;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.card{background:var(--card);border:1px solid var(--line);position:relative;display:flex;flex-direction:column;transition:transform .6s var(--ease),border-color .4s,box-shadow .6s var(--ease)}
+.card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 30px 60px -30px rgba(40,24,10,.45)}
+.card .stage{aspect-ratio:4/3.4}
+.card-body{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card h3{font:400 1.7rem/1.15 var(--display)}
+.card p{font-size:.95rem;color:var(--ink-2);font-weight:300}
+.card .arrow-link{margin-top:auto;padding-top:.9rem}
+.badge{position:absolute;top:14px;left:14px;z-index:2;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;padding:.35rem .7rem;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--ink-2)}
+.hint{position:absolute;bottom:12px;right:14px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);pointer-events:none;opacity:.8}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+/* custom */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.big-ghost{position:absolute;right:-2%;top:6%;font:400 clamp(6rem,17vw,16rem)/1 var(--display);font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(226,196,138,.12);pointer-events:none;white-space:nowrap}
+.choices{list-style:none;padding:0;margin:2rem 0 2.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.8rem 2rem}
+.choices li{display:flex;gap:.8rem;align-items:baseline;font-weight:300;border-bottom:1px solid rgba(226,196,138,.18);padding-bottom:.7rem}
+.choices b{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--gold-soft);min-width:4.6rem}
+.steps{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin:0 0 2.2rem;padding:0;list-style:none;counter-reset:s;font-size:.9rem;color:var(--on-night-2)}
+.steps li{counter-increment:s}.steps li::before{content:counter(s) ".";color:var(--gold);margin-right:.4rem}
+.cfg{background:rgba(255,255,255,.04);border:1px solid rgba(226,196,138,.25);padding:clamp(.8rem,1.6vw,1.2rem)}
+.cfg .stage{aspect-ratio:16/11;--stage-1:#3C3028;--stage-2:#1A1410}
+.cfg .hint{color:#B9A993}
+.cfg-dim{position:absolute;left:14px;bottom:12px;font-size:.74rem;letter-spacing:.16em;color:var(--gold-soft);border:1px solid rgba(226,196,138,.4);padding:.3rem .7rem}
+.cfg-controls{display:grid;gap:1.1rem;padding:1.2rem .4rem .4rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--on-night-2);margin-bottom:.6rem}
+legend b{color:var(--gold-soft);font-weight:500;letter-spacing:.08em;margin-left:.5rem;text-transform:none;font-size:.86rem}
+.seg{display:flex;gap:.5rem;flex-wrap:wrap}
+.seg button,.sw button{background:transparent;border:1px solid rgba(226,196,138,.3);color:inherit;transition:border-color .3s,background .3s}
+.seg button{padding:.55rem 1rem;font-size:.84rem;border-radius:2px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1b1613;border-color:var(--gold)}
+.sw{display:flex;gap:.6rem;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:50%;padding:3px}
+.sw button i{display:block;width:100%;height:100%;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.sw button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--night),0 0 0 3px var(--gold)}
+.cfg-sum{font-size:.92rem;color:var(--on-night-2);margin:.2rem 0 0}
+@media (max-width:980px){.split{grid-template-columns:minmax(0,1fr)}.choices{grid-template-columns:1fr}}
+
+/* wedding */
+.wed{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:clamp(1.6rem,4vw,4rem);align-items:start}
+.wed-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wed-list button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:1.05rem .2rem;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:center;transition:padding .4s var(--ease),color .3s}
+.wed-list h3{font:400 1.45rem/1.2 var(--display)}
+.wed-list p{grid-column:1;font-size:.9rem;color:var(--ink-2);font-weight:300}
+.wed-list span{grid-row:1/3;grid-column:2;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:all .4s var(--ease);color:var(--accent)}
+.wed-list button:hover,.wed-list button[aria-pressed=true]{padding-left:.8rem}
+.wed-list button[aria-pressed=true] span{background:var(--gold);border-color:var(--gold);color:#1b1613}
+.wed-frame{position:relative;padding:12px;border:1px solid var(--gold)}
+.wed-frame .stage{aspect-ratio:16/11}
+.wed-sticky{position:sticky;top:calc(var(--hh) + 16px)}
+@media (max-width:980px){.wed{grid-template-columns:minmax(0,1fr)}.wed-sticky{position:static;order:-1}.wed-frame .stage{aspect-ratio:4/3.2}}
+
+/* showroom */
+.show{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.ticks{list-style:none;margin:1.8rem 0 2rem;padding:0;display:grid;gap:.8rem}
+.ticks li{display:flex;gap:.9rem;align-items:center;font-weight:300}
+.ticks li::before{content:"";width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold);flex:none}
+.visit{font-size:.9rem;color:var(--on-night-2);margin-top:1.8rem;display:grid;gap:.2rem}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mosaic .stage{border:1px solid rgba(226,196,138,.22);--stage-1:#3A2E25;--stage-2:#171210}
+.mosaic .m-big{grid-column:1/-1;aspect-ratio:16/9}
+.mosaic .m-sm{aspect-ratio:1/1}
+.mosaic .cap{position:absolute;left:14px;top:12px;z-index:2;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+@media (max-width:980px){.show{grid-template-columns:minmax(0,1fr)}}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.why article{padding:2.2rem 1.8rem 2.4rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .5s}
+.why article:hover{background:var(--card)}
+.ico{width:58px;height:58px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--accent);margin-bottom:1.3rem;transition:transform .7s var(--ease),background .4s,color .4s}
+.why article:hover .ico{transform:rotate(360deg);background:var(--gold);color:#1b1613}
+.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.why h3{font:400 1.45rem/1.2 var(--display);margin-bottom:.5rem}
+.why p{font-weight:300;color:var(--ink-2);font-size:.97rem}
+@media (max-width:980px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.why{grid-template-columns:minmax(0,1fr)}}
+
+/* gallery */
+.note{font-size:.84rem;color:var(--ink-2);margin-top:1rem}
+.masonry{columns:3;column-gap:14px}
+.tile{break-inside:avoid;margin:0 0 14px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.tile.dark{--stage-1:#3C3028;--stage-2:#161110}
+.tile canvas{transition:transform 1.1s var(--ease)}
+.tile:hover canvas{transform:scale(1.06)}
+.tile figcaption{position:absolute;inset:auto 0 0 0;padding:2.4rem 1.1rem 1rem;background:linear-gradient(0deg,rgba(18,12,8,.82),transparent);color:#F3EBDD;transform:translateY(40%);opacity:0;transition:all .6s var(--ease);pointer-events:none}
+.tile:hover figcaption,.tile:focus-within figcaption{transform:none;opacity:1}
+.tile figcaption b{display:block;font:400 1.25rem/1.2 var(--display)}
+.tile figcaption span{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+@media (hover:none){.tile figcaption{transform:none;opacity:1}}
+@media (max-width:980px){.masonry{columns:2}}
+@media (max-width:560px){.masonry{columns:1}}
+
+/* testimonials */
+.t-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.t-nav{display:flex;gap:.6rem}
+.t-nav button{width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--accent);display:grid;place-items:center;transition:background .3s,color .3s}
+.t-nav button:hover{background:var(--gold);color:#1b1613}
+.t-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.scroller{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1.4rem;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.quote{flex:0 0 min(88%,430px);min-width:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);padding:2rem 1.8rem;display:flex;flex-direction:column;gap:1.2rem;transition:transform .6s var(--ease),border-color .4s}
+.quote:hover{transform:translateY(-6px);border-color:var(--gold)}
+.quote .mark{font:400 4.2rem/.6 var(--display);color:var(--gold)}
+.quote blockquote{margin:0;font:400 1.22rem/1.5 var(--display)}
+.quote .stars{color:var(--gold);letter-spacing:.2em;font-size:.9rem}
+.quote footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.84rem;color:var(--ink-2)}
+.quote footer b{display:block;color:var(--ink);font-weight:500}
+.ph{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;border:1px dashed var(--line);padding:.25rem .5rem;white-space:nowrap}
+
+/* final cta */
+.final{text-align:center;padding-block:clamp(5.5rem,11vw,10rem)}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 40%,rgba(199,154,75,.22),transparent 70%);transform:translate3d(var(--fx,0),var(--fy,0),0);transition:transform .6s var(--ease)}
+.arcs{position:absolute;left:50%;top:50%;width:min(1100px,130%);translate:-50% -50%;opacity:.35;pointer-events:none}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(2.3rem,5.6vw,5rem);max-width:15ch;margin-inline:auto}
+.final .lead{margin-inline:auto;color:var(--on-night-2)}
+.final .cta-row{justify-content:center;margin-top:2.4rem}
+
+/* footer */
+.foot{background:var(--night-2);color:var(--on-night);padding-top:clamp(3.5rem,6vw,5.5rem)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:2.4rem}
+.foot h2{font:500 .74rem/1.4 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:1.1rem}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.foot a:hover{color:var(--gold-soft)}
+.foot p,.foot li{color:var(--on-night-2);font-weight:300;font-size:.95rem}
+.foot .logo{width:170px;margin-bottom:1.2rem}
+.soc{display:flex;gap:.6rem;margin-top:1.4rem}
+.soc a{width:42px;height:42px;border:1px solid rgba(226,196,138,.35);border-radius:50%;display:grid;place-items:center;color:var(--on-night);transition:background .3s,color .3s}
+.soc a:hover{background:var(--gold);color:#1b1613}
+.soc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.copy{margin-top:3.2rem;border-top:1px solid rgba(226,196,138,.16);padding-block:1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:var(--on-night-2)}
+@media (max-width:980px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+/* motion + cursor */
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;z-index:90;pointer-events:none;transition:width .3s var(--ease),height .3s var(--ease),background .3s;mix-blend-mode:normal}
+.cursor.is-link{width:60px;height:60px;background:rgba(199,154,75,.14)}
+.js-anim [data-reveal]{opacity:0;transform:translateY(44px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js-anim [data-reveal]{opacity:1;transform:none}*{animation:none!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 0 345 135"><path d="M8 57 58 12q7-6 14 0l41 37" fill="none" stroke="#F59A1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 70v53h152" fill="none" stroke="#F59A1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="106" font-family="Jost,Helvetica,Arial,sans-serif" font-weight="700" font-size="66" letter-spacing="-1" fill="currentColor">Woodies</text><text x="186" y="130" font-family="Jost,Helvetica,Arial,sans-serif" font-weight="600" font-size="17" letter-spacing="4.4" fill="currentColor">FURNITURE</text></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar" role="note"><span>Crafting Luxury Furniture</span><b>&#9670;</b><span>Custom Designs Available</span></div>
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Woodies Furniture home"><svg role="img" aria-label="Woodies Furniture" viewBox="0 0 345 135"><use href="#logo"/></svg></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#top">Home</a><a href="#collections">Collections</a><a href="#custom">Custom Furniture</a><a href="#why">About Us</a><a href="#showroom">Showroom</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="btn btn-line btn-wa" data-wa="Hello! I'd like to know more about your furniture." href="#contact" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A10.4 10.4 0 0 0 3.6 16.1L2 22l6-1.6a10.4 10.4 0 0 0 5 1.3A10.4 10.4 0 0 0 20.5 3.5Zm-7.5 16.9a8.6 8.6 0 0 1-4.4-1.2l-.3-.2-3.5.9.9-3.4-.2-.3a8.6 8.6 0 1 1 7.5 4.2Zm4.7-6.4c-.3-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7 7 0 0 1-2-1.2 7.600 7.600 0 0 1-1.400-1.800c-.1-.2 0-.4.1-.5l.4-.4.2-.4c.1-.1 0-.3 0-.4l-.7-1.700c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.300 5.300 0 0 0 1.100 2.800 12 12 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300c.2-.5.2-1 .1-1.200Z"/></svg><span>WhatsApp</span></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mnav" aria-hidden="true">
+  <a class="m-link" style="--i:0" href="#top">Home</a><a class="m-link" style="--i:1" href="#collections">Collections</a><a class="m-link" style="--i:2" href="#custom">Custom Furniture</a><a class="m-link" style="--i:3" href="#why">About Us</a><a class="m-link" style="--i:4" href="#showroom">Showroom</a><a class="m-link" style="--i:5" href="#contact">Contact</a>
+  <p class="m-foot"><span data-cfg="phone"></span></p>
+</div>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="hero-canvas" role="img" aria-label="Interactive 3D luxury sofa in a warm lit interior. Drag to rotate."></canvas>
+  <svg class="hero-fallback" viewBox="0 0 400 200" aria-hidden="true"><rect x="20" y="70" width="360" height="80" rx="18" fill="#E9E0D0"/><rect x="40" y="40" width="320" height="60" rx="16" fill="#DCCFB8"/><rect x="10" y="80" width="50" height="80" rx="16" fill="#CDBFA6"/><rect x="340" y="80" width="50" height="80" rx="16" fill="#CDBFA6"/><rect x="50" y="150" width="8" height="24" fill="#C9A24F"/><rect x="342" y="150" width="8" height="24" fill="#C9A24F"/></svg>
+  <div class="hero-glow"></div>
+  <div class="wrap hero-copy"><div class="hero-in">
+    <p class="eyebrow" data-in>Showroom &amp; Custom Manufacturing</p>
+    <h1 id="hero-title"><span class="line"><span>Designed for Living.</span></span><span class="line"><span>Crafted for <em>Luxury.</em></span></span></h1>
+    <p class="sub" data-in>Discover beautifully crafted furniture, made to transform your living spaces.</p>
+    <div class="cta-row" data-in><a class="btn btn-gold" href="#collections">Explore Collection</a><a class="btn btn-line" data-wa="Hello! I'd like to place a custom furniture order." href="#custom">Custom Order</a></div>
+  </div></div>
+  <p class="hero-tag" data-in><i></i>Live 3D &middot; The Heritage Sofa &middot; Drag to rotate</p>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<section class="section" id="collections" aria-labelledby="col-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><p class="eyebrow">Featured Collections</p><h2 id="col-title">Furniture for every <em>room</em> of the home.</h2><p class="lead muted">Hover a piece to turn it. Each collection is made in our workshop and can be ordered in your own size and finish.</p></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="section band-night" id="custom" aria-labelledby="cus-title">
+  <div class="big-ghost" data-parallax=".08" aria-hidden="true">Made to measure</div>
+  <div class="wrap split">
+    <div data-reveal>
+      <p class="eyebrow">Custom Furniture</p>
+      <h2 id="cus-title">Your Vision. <em>Our Craftsmanship.</em></h2>
+      <p class="lead muted">We manufacture furniture to your requirements. Order a custom sofa, bed, bedroom set, wedding furniture or any other piece in the size, design, material and colour you prefer.</p>
+      <ul class="choices"><li><b>Size</b>Fitted to your room</li><li><b>Design</b>From sketch or photo</li><li><b>Material</b>Fabric, wood, metal</li><li><b>Colour</b>Matched to your space</li></ul>
+      <ol class="steps"><li>Share your idea</li><li>We draw and quote</li><li>We build it</li><li>Delivered to you</li></ol>
+      <a class="btn btn-gold" data-wa="Hello! I'd like to request a custom furniture design." href="#contact">Request a Custom Design</a>
+    </div>
+    <div class="cfg" data-reveal>
+      <div class="stage"><canvas id="cfg-canvas" role="img" aria-label="Interactive 3D sofa. Drag to rotate."></canvas><span class="cfg-dim" id="cfg-dim"></span><span class="hint">Drag to rotate</span></div>
+      <div class="cfg-controls">
+        <fieldset><legend>Size</legend><div class="seg" id="cfg-size"><button type="button" data-v="2">2-seater</button><button type="button" data-v="3" aria-pressed="true">3-seater</button><button type="button" data-v="4">4-seater</button></div></fieldset>
+        <fieldset><legend>Fabric<b id="cfg-fab-name"></b></legend><div class="sw" id="cfg-fab"></div></fieldset>
+        <fieldset><legend>Legs<b id="cfg-leg-name"></b></legend><div class="sw" id="cfg-leg"></div></fieldset>
+        <p class="cfg-sum" id="cfg-sum"></p>
+        <a class="btn btn-line" id="cfg-cta" href="#contact">Send this design</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-alt" id="wedding" aria-labelledby="wed-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><p class="eyebrow">Wedding Furniture</p><h2 id="wed-title">The complete bridal <em>bedroom</em>, made as one.</h2><p class="lead muted">Choose a piece to move closer, or drag the room to turn it.</p></div>
+    <div class="wed">
+      <ul class="wed-list" id="wed-list" data-reveal></ul>
+      <div class="wed-sticky" data-reveal><div class="wed-frame"><div class="stage"><canvas id="wed-canvas" role="img" aria-label="Interactive 3D bridal bedroom set with bed, side tables, dressing table and wardrobe."></canvas><span class="hint">Drag to rotate</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-night" id="showroom" aria-labelledby="sho-title">
+  <div class="wrap show">
+    <div data-reveal>
+      <p class="eyebrow">Showroom Experience</p>
+      <h2 id="sho-title">Experience the Quality <em>in Person.</em></h2>
+      <p class="lead muted">Furniture on display is available to view and buy directly from our physical showroom.</p>
+      <ul class="ticks"><li>Feel the fabrics and finishes</li><li>Sit on the sofas before you choose</li><li>Talk through a custom order face to face</li></ul>
+      <a class="btn btn-gold" href="#contact">Visit Our Showroom</a>
+      <div class="visit"><span data-cfg="address"></span><span data-cfg="hours"></span></div>
+    </div>
+    <div class="mosaic" data-reveal>
+      <div class="stage m-big"><span class="cap">Display floor</span><canvas id="sho-a" role="img" aria-label="3D display floor with an armchair, side table and dining chair on podiums"></canvas></div>
+      <div class="stage m-sm"><span class="cap">Living</span><canvas id="sho-b" role="img" aria-label="3D living room arrangement"></canvas></div>
+      <div class="stage m-sm"><span class="cap">Dining</span><canvas id="sho-c" role="img" aria-label="3D dining set"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- <section class="section" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal><p class="eyebrow">Why Choose Us</p><h2 id="why-title">Made with <em>attention</em> to detail.</h2></div>
+    <div class="why" id="why"></div>
+  </div>
+</section> -->
+
+<section class="section band-alt" id="gallery" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><p class="eyebrow">Our Work</p><h2 id="gal-title">Sofas, wedding sets and <em>custom pieces.</em></h2><p class="note">These tiles are 3D sample renders. Replace them with photographs of completed projects when you have them.</p></div>
+    <div class="masonry" id="masonry"></div>
+  </div>
+</section>
+
+<section class="section" id="reviews" aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="t-head" data-reveal>
+      <div class="sec-head" style="margin:0"><p class="eyebrow">Testimonials</p><h2 id="rev-title">Words from <em>our customers.</em></h2></div>
+      <div class="t-nav"><button type="button" id="t-prev" aria-label="Previous review"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="t-next" aria-label="Next review"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="scroller" id="scroller" tabindex="0" role="region" aria-label="Customer reviews"></div>
+  </div>
+</section>
+
+<section class="section band-night final" aria-labelledby="fin-title">
+  <svg class="arcs" viewBox="0 0 800 400" fill="none" stroke="#C79A4B" stroke-width="1" aria-hidden="true" data-parallax="-.05"><circle cx="400" cy="200" r="120"/><circle cx="400" cy="200" r="190"/><circle cx="400" cy="200" r="260" stroke-dasharray="3 7"/><circle cx="400" cy="200" r="330"/></svg>
+  <div class="wrap">
+    <h2 id="fin-title" data-reveal>Let's Create Furniture That Feels <em>Like Home.</em></h2>
+    <p class="lead" data-reveal>Whether you need a luxury sofa or a complete custom wedding furniture set, we are ready to bring your vision to life.</p>
+    <div class="cta-row" data-reveal><a class="btn btn-gold" href="#contact">Contact Us</a><a class="btn btn-line" data-wa="Hello! I'd like to order custom furniture." href="#contact">Order Custom Furniture</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="#top" aria-label="Woodies Furniture home"><svg role="img" aria-label="Woodies Furniture" viewBox="0 0 345 135"><use href="#logo"/></svg></a><p>Woodies Furniture is a furniture showroom and custom manufacturer. We make sofas, beds, wedding sets and made-to-order pieces.</p>
+        <div class="soc"><a data-wa="Hello! I found you on your website." href="#contact" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3.6 20.4l1.2-4.300A8.500 8.500 0 1 1 8 19.300z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.500-2-1-1 .8c-1-.4-2-1.400-2.400-2.400l.8-1-1-2z"/></svg></a>
+        <a data-social="instagram" href="#contact" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r=".6"/></svg></a>
+        <a data-social="facebook" href="#contact" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.500h2.500V5H14a3.500 3.500 0 0 0-3.500 3.500V11H8v3.500h2.500V21H14v-6.500h2.500L17 11h-3V8.500z"/></svg></a>
+        <a data-social="youtube" href="#contact" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="M10.500 9.500v5l4.500-2.500z"/></svg></a></div></div>
+      <div><h2>Quick links</h2><ul><li><a href="#top">Home</a></li><li><a href="#collections">Collections</a></li><li><a href="#custom">Custom Furniture</a></li><li><a href="#why">About Us</a></li><li><a href="#showroom">Showroom</a></li></ul></div>
+      <div><h2>Collections</h2><ul><li><a href="#collections">Luxury Sofas</a></li><li><a href="#collections">Bedroom Furniture</a></li><li><a href="#wedding">Wedding Furniture</a></li><li><a href="#collections">Dining Room</a></li><li><a href="#custom">Custom-Made</a></li></ul></div>
+      <div><h2>Contact</h2><ul><li data-cfg="address"></li><li data-cfg="phone"></li><li data-cfg="email"></li><li data-cfg="hours"></li></ul></div>
+    </div>
+    <div class="copy"><span>&copy; <span data-cfg="year"></span> <span data-cfg="brand"></span>. All rights reserved.</span><span>Showroom &middot; Custom manufacturing</span></div>
+  </div>
+</footer>
+<div class="cursor" hidden aria-hidden="true"></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","name":"Woodies Furniture","description":"Furniture showroom and custom furniture manufacturer: sofas, bedroom and wedding furniture."}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+'use strict';
+var T=window.THREE;
+var CONFIG={brand:'Woodies Furniture',whatsapp:'920000000000',phone:'+00 000 0000000',email:'hello@yourdomain.com',address:'Showroom address, City, Country',hours:'Mon to Sat, 10:00 to 20:00',socials:{instagram:'https://instagram.com/',facebook:'https://facebook.com/',youtube:'https://youtube.com/'}};
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var isSmall=function(){return innerWidth<760};
+var wa=function(m){return 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(m)};
+
+/* ================= 3D builders ================= */
+var C=function(h){return new T.Color(h).convertSRGBToLinear()};
+var K={};
+function ctex(w,h,fn,rep){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;if(rep)t.repeat.set(rep,rep);t.anisotropy=4;return t}
+function weave(){return K.weave||(K.weave=ctex(128,128,function(x,w,h){x.fillStyle='#808080';x.fillRect(0,0,w,h);for(var i=0;i<3500;i++){var g=116+Math.random()*26|0;x.fillStyle='rgb('+g+','+g+','+g+')';x.fillRect(Math.random()*w,Math.random()*h,2,2)}},3))}
+function woodTex(base,dark){var k='w'+base;return K[k]||(K[k]=ctex(512,512,function(x,w,h){x.fillStyle=base;x.fillRect(0,0,w,h);for(var i=0;i<110;i++){var y=Math.random()*h;x.strokeStyle=dark;x.globalAlpha=.06+Math.random()*.2;x.lineWidth=.6+Math.random()*2.2;x.beginPath();x.moveTo(0,y);x.quadraticCurveTo(w/2,y+(Math.random()-.5)*26,w,y+(Math.random()-.5)*12);x.stroke()}x.globalAlpha=1}))}
+function floorTex(){return K.floor||(K.floor=ctex(512,512,function(x,w,h){var rows=8,cols=4,pw=w/cols,ph=h/rows;for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var l=24+Math.random()*10|0;x.fillStyle='hsl(26,38%,'+l+'%)';x.fillRect(c*pw+(r%2)*pw/2,r*ph,pw,ph-2);x.strokeStyle='rgba(0,0,0,.35)';x.strokeRect(c*pw+(r%2)*pw/2,r*ph,pw,ph-2)}for(var i=0;i<140;i++){x.strokeStyle='rgba(0,0,0,.12)';var y=Math.random()*h;x.beginPath();x.moveTo(0,y);x.lineTo(w,y+Math.random()*6);x.stroke()}},8))}
+function mFab(hex){var k='f'+hex;return K[k]||(K[k]=new T.MeshStandardMaterial({color:C(hex),roughness:.95,bumpMap:weave(),bumpScale:.12,envMapIntensity:.45}))}
+function mWood(hex){var k='m'+hex;return K[k]||(K[k]=new T.MeshStandardMaterial({color:C('#ffffff'),map:woodTex(hex,'#1a0e06'),roughness:.5,envMapIntensity:.6}))}
+function mGold(){return K.gold||(K.gold=new T.MeshStandardMaterial({color:C('#C9A24F'),metalness:1,roughness:.28,envMapIntensity:1.4}))}
+function mMirror(){return K.mir||(K.mir=new T.MeshStandardMaterial({color:C('#dfe6e8'),metalness:1,roughness:.04,envMapIntensity:1.2}))}
+function mStone(hex){var k='s'+hex;return K[k]||(K[k]=new T.MeshStandardMaterial({color:C(hex||'#E7DDCB'),roughness:.28,envMapIntensity:.7}))}
+function mPlain(hex,r){var k='p'+hex+r;return K[k]||(K[k]=new T.MeshStandardMaterial({color:C(hex),roughness:r==null?.8:r,envMapIntensity:.5}))}
+function mGlow(hex){var k='g'+hex;return K[k]||(K[k]=new T.MeshStandardMaterial({color:C('#fff2d8'),emissive:C(hex),emissiveIntensity:1.1,roughness:.9}))}
+var FAB={boucle:'#E9E0D0',linen:'#CDB89A',cocoa:'#5A3E2E',charcoal:'#3B3836',forest:'#2F4A3C',wine:'#5E2430'};
+var FABN={boucle:'Ivory bouclé',linen:'Sand linen',cocoa:'Cocoa velvet',charcoal:'Charcoal wool',forest:'Forest velvet',wine:'Burgundy velvet'};
+var LEGN={gold:'Brushed gold',walnut:'Walnut',black:'Matte black'};
+var PIL={boucle:['#B98A5C','#5A3E2E'],linen:['#7A5A3C','#E9E0D0'],cocoa:['#C9A24F','#E9E0D0'],charcoal:['#C9A24F','#8A7A68'],forest:['#C9A24F','#E9E0D0'],wine:['#C9A24F','#E9E0D0']};
+function legMat(l){return l==='walnut'?mWood('#4B3224'):l==='black'?mPlain('#1a1816',.5):mGold()}
+var G={};
+function rbox(w,h,d,r,b){r=r||.05;b=b||.03;var k=[w,h,d,r,b].join();if(G[k])return G[k];var W=w-2*b,H=h-2*b,R=Math.max(.002,Math.min(r-b,W/2-.001,H/2-.001)),x=-W/2,y=-H/2,s=new T.Shape();
+ s.moveTo(x+R,y);s.lineTo(x+W-R,y);s.quadraticCurveTo(x+W,y,x+W,y+R);s.lineTo(x+W,y+H-R);s.quadraticCurveTo(x+W,y+H,x+W-R,y+H);s.lineTo(x+R,y+H);s.quadraticCurveTo(x,y+H,x,y+H-R);s.lineTo(x,y+R);s.quadraticCurveTo(x,y,x+R,y);
+ var g=new T.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:5});g.translate(0,0,-(d-2*b)/2);return G[k]=g}
+function box(w,h,d){var k='b'+[w,h,d].join();return G[k]||(G[k]=new T.BoxGeometry(w,h,d))}
+function cyl(a,b,h,s){var k='c'+[a,b,h,s].join();return G[k]||(G[k]=new T.CylinderGeometry(a,b,h,s||28))}
+function put(p,g,m,x,y,z,rx,ry,rz){var o=new T.Mesh(g,m);o.position.set(x||0,y||0,z||0);o.rotation.set(rx||0,ry||0,rz||0);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+
+function sofa(o){o=o||{};var n=o.seats||3,fab=o.fabric||'boucle',sw=o.seatW||.74,arm=o.arm||.27,D=o.depth||.98,lh=.17,W=n*sw+2*arm,g=new T.Group(),f=mFab(FAB[fab]||fab),lm=legMat(o.legs||'gold'),pil=o.pillows||PIL[fab]||['#C9A24F','#E9E0D0'];
+ put(g,rbox(W,.26,D,.06,.03),f,0,lh+.13,0);
+ for(var i=0;i<n;i++){var x=(i-(n-1)/2)*sw;put(g,rbox(sw-.02,.2,D-.3,.08,.05),f,x,lh+.36,.13);put(g,rbox(sw-.05,.5,.2,.09,.05),f,x,lh+.86,-D/2+.33,-.2)}
+ put(g,rbox(W,.64,.22,.07,.04),f,0,lh+.57,-D/2+.11);
+ [-1,1].forEach(function(s){put(g,rbox(arm,.6,D,.1,.05),f,s*(W/2-arm/2),lh+.3,0);
+  [-1,1].forEach(function(z){put(g,cyl(.034,.02,lh,16),lm,s*(W/2-.14),lh/2,z*(D/2-.14))})});
+ put(g,rbox(.42,.4,.13,.15,.05),mFab(pil[0]),-(W/2-arm-.26),lh+.7,-.05,-.25,.35,.05);
+ put(g,rbox(.4,.4,.13,.15,.05),mFab(pil[1]),(W/2-arm-.26),lh+.7,-.05,-.25,-.3,-.05);
+ return g}
+function armchair(o){o=o||{};return sofa({seats:1,fabric:o.fabric||'forest',legs:o.legs,seatW:.62,arm:.24,depth:.9,pillows:['#C9A24F','#E9E0D0']})}
+function lampShade(h,r){return new T.Mesh(cyl(r*.8,r,h,28,true),mGlow('#ffb85c'))}
+function tableLamp(){var g=new T.Group();put(g,cyl(.07,.09,.03,20),mGold(),0,.015,0);put(g,cyl(.012,.012,.28,10),mGold(),0,.17,0);var s=put(g,cyl(.1,.14,.2,28),mGlow('#ffb85c'),0,.4,0);s.castShadow=false;return g}
+function floorLamp(){var g=new T.Group();put(g,cyl(.17,.19,.03,28),mGold(),0,.015,0);put(g,cyl(.012,.012,1.55,10),mGold(),0,.8,0);var s=put(g,cyl(.2,.26,.34,32),mGlow('#ffb85c'),0,1.7,0);s.castShadow=false;return g}
+function coffeeTable(){var g=new T.Group();put(g,cyl(.56,.56,.05,48),mStone('#E4D8C3'),0,.43,0);put(g,cyl(.2,.2,.4,32),mGold(),0,.2,0);put(g,cyl(.33,.33,.03,40),mGold(),0,.015,0);put(g,box(.3,.04,.22),mPlain('#5A3E2E'),-.12,.48,.05,0,.3,0);put(g,box(.28,.03,.2),mPlain('#C9A24F',.5),-.12,.515,.05,0,.1,0);put(g,cyl(.06,.08,.2,20),mGold(),.2,.55,-.1);return g}
+function rug(r,hex){var g=new T.Group(),a=put(g,cyl(r,r,.02,64),mFab(hex||'#CDBBA0'),0,.01,0);a.scale.z=.72;a.castShadow=false;var b=put(g,cyl(r*.84,r*.84,.024,64),mFab('#B9A484'),0,.012,0);b.scale.z=.72;b.castShadow=false;return g}
+function dChair(){var g=new T.Group(),f=mFab('#D9CDB8'),w=mWood('#4B3224');put(g,rbox(.46,.08,.46,.04,.02),f,0,.46,0);put(g,rbox(.46,.5,.07,.06,.03),f,0,.76,-.2,-.08);[-1,1].forEach(function(x){[-1,1].forEach(function(z){put(g,cyl(.025,.018,.44,12),w,x*.19,.22,z*.19)})});return g}
+function dining(){var g=new T.Group();put(g,rbox(2.1,.07,1.05,.03,.02),mWood('#6B4A32'),0,.78,0);[-1,1].forEach(function(s){put(g,box(.1,.72,.8),mWood('#3B261A'),s*.72,.38,0);put(g,box(.5,.05,.9),mWood('#3B261A'),s*.72,.03,0)});
+ put(g,cyl(.05,.07,.26,20),mGold(),0,.95,0);[[-.5,-.72,0],[.5,-.72,0],[-.5,.72,Math.PI],[.5,.72,Math.PI],[-1.35,0,Math.PI/2],[1.35,0,-Math.PI/2]].forEach(function(p){var c=dChair();c.position.set(p[0],0,p[1]);c.rotation.y=p[2];g.add(c)});return g}
+function bed(o){o=o||{};var g=new T.Group(),f=mFab('#DDD2BE'),w=mWood('#4B3224');
+ put(g,rbox(1.95,.3,2.15,.04,.03),w,0,.3,0);[-1,1].forEach(function(x){[-1,1].forEach(function(z){put(g,cyl(.04,.025,.15,14),mGold(),x*.85,.075,z*.95)})});
+ put(g,rbox(1.82,.28,2.02,.1,.06),f,0,.59,0.02);
+ put(g,box(2.3,1.3,.14),w,0,.8,-1.12);
+ for(var i=-3;i<=3;i++)put(g,rbox(.31,1.12,.1,.1,.04),f,i*.31,.8,-1.02);
+ [[-1.16,0],[1.16,0]].forEach(function(p){put(g,box(.05,1.34,.18),mGold(),p[0],.8,-1.12)});
+ put(g,box(2.34,.05,.18),mGold(),0,1.47,-1.12);put(g,box(2.34,.05,.18),mGold(),0,.16,-1.12);
+ [-.5,.5].forEach(function(x){put(g,rbox(.72,.42,.18,.17,.06),mFab('#EFE6D6'),x,.92,-.8,-.3)});
+ [-.5,.5].forEach(function(x){put(g,rbox(.5,.3,.14,.12,.05),mFab('#C9A24F'),x,.84,-.55,-.35)});
+ put(g,rbox(1.84,.07,.78,.03,.03),mFab('#5A1F2B'),0,.74,.52);
+ return g}
+function wardrobe(){var g=new T.Group(),w=mWood('#5A3C28');put(g,box(1.74,.1,.64),mWood('#2E1D13'),0,.05,0);put(g,box(1.7,2.2,.62),w,0,1.2,0);put(g,box(1.84,.1,.7),mWood('#2E1D13'),0,2.35,0);
+ [-.56,0,.56].forEach(function(x,i){put(g,box(.54,1.96,.03),i===1?mMirror():mWood('#7A5538'),x,1.2,.32);
+  [[0,.99,.5,.02],[0,-.99,.5,.02],[-.26,0,.02,1.96],[.26,0,.02,1.96]].forEach(function(r){put(g,box(r[2],r[3]||.02,.012),mGold(),x+r[0],1.2+r[1],.34)});
+  put(g,cyl(.012,.012,.32,8),mGold(),x+(i===1?-.2:(i===0?.2:-.2)),1.2,.37)});return g}
+function dressing(){var g=new T.Group(),w=mWood('#5A3C28');put(g,box(1.3,.05,.5),w,0,.76,0);[-1,1].forEach(function(s){put(g,box(.36,.7,.46),w,s*.47,.38,0);[.2,.5].forEach(function(y){put(g,box(.3,.28,.012),mWood('#7A5538'),s*.47,y,.235);put(g,cyl(.018,.018,.03,10),mGold(),s*.47,y,.255,Math.PI/2)})});
+ put(g,box(.5,.08,.46),w,0,.68,0);
+ var r=put(g,new T.TorusGeometry(.4,.026,16,64),mGold(),0,1.42,-.18);var gl=put(g,new T.CircleGeometry(.38,48),mMirror(),0,1.42,-.17);gl.castShadow=false;put(g,box(.06,.66,.03),mGold(),0,1.05,-.2);
+ put(g,cyl(.22,.22,.09,32),mFab('#C9A24F'),0,.5,.58);[0,1,2,3].forEach(function(i){var a=i*Math.PI/2+Math.PI/4;put(g,cyl(.016,.012,.46,8),mGold(),Math.cos(a)*.15,.23,.58+Math.sin(a)*.15)});
+ var l=tableLamp();l.scale.setScalar(.8);l.position.set(.52,.785,-.05);g.add(l);return g}
+function sideTable(){var g=new T.Group();put(g,rbox(.5,.4,.4,.03,.02),mWood('#5A3C28'),0,.5,0);put(g,box(.4,.14,.012),mWood('#7A5538'),0,.5,.205);put(g,cyl(.02,.02,.03,10),mGold(),0,.5,.225,Math.PI/2);[-1,1].forEach(function(x){[-1,1].forEach(function(z){put(g,cyl(.02,.012,.3,10),mGold(),x*.2,.15,z*.15)})});var l=tableLamp();l.position.set(0,.7,0);g.add(l);return g}
+function pedestal(r){var g=new T.Group();put(g,cyl(r,r,.16,48),mStone('#CFC1A8'),0,.08,0);var t=put(g,new T.TorusGeometry(r,.012,8,64),mGold(),0,.16,0,Math.PI/2);return g}
+function weddingSet(){var g=new T.Group(),r=rug(2.5,'#CDBBA0');r.position.set(0,0,.5);g.add(r);var b=bed();b.position.z=-.33;g.add(b);
+ [-1,1].forEach(function(s){var t=sideTable();t.position.set(s*1.5,0,-1.28);g.add(t)});var w=wardrobe();w.position.set(-3.15,0,-1.19);g.add(w);var d=dressing();d.position.set(2.95,0,-1.2);g.add(d);return g}
+function weddingRoom(){var g=weddingSet();var wall=put(g,box(18,3.2,.1),mPlain('#C9B898',.95),-.1,1.6,-1.55);wall.castShadow=false;var fl=put(g,box(18,.05,8),mPlain('#9D805F',.6),-.1,-.025,2.4);fl.castShadow=false;
+ put(g,box(18,.12,.06),mGold(),-.1,.12,-1.49).castShadow=false;return g}
+function living(){var g=new T.Group(),r=rug(2.3);g.add(r);var s=sofa({seats:3,fabric:'boucle'});s.position.set(0,0,-.6);g.add(s);var t=coffeeTable();t.position.set(0,0,.85);g.add(t);var a=armchair({fabric:'cocoa'});a.position.set(-2.1,0,.5);a.rotation.y=.8;g.add(a);var l=floorLamp();l.position.set(2.1,0,-.9);g.add(l);return g}
+function customCard(){var g=new T.Group(),a=armchair({fabric:'wine',legs:'gold'});a.scale.setScalar(1.15);g.add(a);Object.keys({boucle:1,cocoa:1,forest:1,linen:1}).forEach(function(k,i){var s=put(g,cyl(.16,.16,.03,32),mFab(FAB[k]),1.15+i*.0,.35+i*.36,-.2,Math.PI/2);s.position.x=1.25;s.position.y=.28+i*.38;put(g,new T.TorusGeometry(.165,.01,8,36),mGold(),1.25,.28+i*.38,-.2)});
+ put(g,box(1.5,.012,.012),mGold(),-.1,.02,.75);put(g,box(.012,.1,.012),mGold(),-.85,.02,.75);put(g,box(.012,.1,.012),mGold(),.65,.02,.75);return g}
+function bedroomCard(){var g=new T.Group(),b=bed();g.add(b);[-1,1].forEach(function(s){var t=sideTable();t.position.set(s*1.5,0,-.96);g.add(t)});return g}
+function showFloor(){var g=new T.Group(),a=pedestal(.85);a.position.set(0,0,0);g.add(a);var c=armchair({fabric:'forest'});c.position.set(0,.16,0);c.rotation.y=.25;g.add(c);
+ var b=pedestal(.5);b.position.set(-1.9,0,.3);g.add(b);var t=sideTable();t.position.set(-1.9,.16,.3);g.add(t);var d=pedestal(.5);d.position.set(1.9,0,.3);g.add(d);var ch=dChair();ch.position.set(1.9,.16,.3);ch.rotation.y=-.5;g.add(ch);
+ var fl=put(g,cyl(3.2,3.2,.04,64),mPlain('#2B2119',.35),0,-.02,0);fl.castShadow=false;return g}
+function pair(){var g=new T.Group();var a=sideTable();a.position.x=-.4;g.add(a);var b=sideTable();b.position.set(.45,0,.1);b.rotation.y=-.3;g.add(b);return g}
+
+if(window.__WOODIES_TEST){window.__B={sofa:sofa,armchair:armchair,bed:bed,wardrobe:wardrobe,dressing:dressing,dining:dining,living:living,weddingRoom:weddingRoom,showFloor:showFloor,customCard:customCard,bedroomCard:bedroomCard,pair:pair,sideTable:sideTable};return}
+
+/* ================= engine ================= */
+function makeEnv(R){var c=document.createElement('canvas');c.width=512;c.height=256;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#3a2a1e');g.addColorStop(.45,'#f1e2c8');g.addColorStop(.52,'#c8b090');g.addColorStop(1,'#2a1f17');x.fillStyle=g;x.fillRect(0,0,512,256);x.fillStyle='#fff6e6';[[60,50,70,38],[200,40,90,30],[350,55,70,40],[470,45,60,34]].forEach(function(r){x.fillRect(r[0],r[1],r[2],r[3])});
+ var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.mapping=T.EquirectangularReflectionMapping;var pm=new T.PMREMGenerator(R),rt=pm.fromEquirectangular(t);t.dispose();pm.dispose();return rt.texture}
+function setupRenderer(R){R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap}
+var shared=null;
+function getShared(){if(shared)return shared;var R=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:false});R.setClearColor(0x000000,0);setupRenderer(R);R.__env=makeEnv(R);return shared=R}
+function stageLights(scene,o){var key=new T.DirectionalLight(C('#fff1da'),o.key||1.5);key.castShadow=true;var m=isSmall()?512:1024;key.shadow.mapSize.set(m,m);key.shadow.bias=-.0005;key.shadow.normalBias=.02;
+ var fill=new T.DirectionalLight(C('#e9eef5'),.35);fill.position.set(-4,3,2);var rim=new T.DirectionalLight(C('#ffd29a'),.8);rim.position.set(-2,3,-5);
+ scene.add(key,key.target,fill,rim,new T.HemisphereLight(C('#fff4e2'),C('#6b5440'),.5));return key}
+
+function View(canvas,build,o){this.canvas=canvas;this.build=build;this.o=o||{};this.yaw=this.base=this.o.yaw||0;this.target=this.yaw;this.ready=false;this.raf=0;this.spin=false;this.live=!!this.o.live}
+View.prototype.init=function(){if(this.ready)return;var R=getShared();this.R=R;this.ctx=this.canvas.getContext('2d');this.scene=new T.Scene();this.scene.environment=R.__env;this.key=stageLights(this.scene,this.o);
+ this.wrap=new T.Group();this.scene.add(this.wrap);this.cam=new T.PerspectiveCamera(this.o.fov||30,1,.1,200);
+ var sh=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:this.o.shadow||.28}));sh.rotation.x=-Math.PI/2;sh.position.y=.001;sh.receiveShadow=true;this.scene.add(sh);
+ this.setModel(this.build());this.size();this.ready=true};
+View.prototype.setModel=function(m){if(this.model)this.wrap.remove(this.model);this.model=m;var b=new T.Box3().setFromObject(m),c=b.getCenter(new T.Vector3());if(!this.o.manual){m.position.x-=c.x;m.position.z-=c.z}this.off=c;this.wrap.add(m);if(this.cam)this.fit()};
+View.prototype.size=function(){var r=this.canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,isSmall()?1.5:2);this.w=Math.max(2,Math.round(r.width*d));this.h=Math.max(2,Math.round(r.height*d));this.canvas.width=this.w;this.canvas.height=this.h;this.cam.aspect=this.w/this.h;this.cam.updateProjectionMatrix();this.fit()};
+View.prototype.fit=function(){var b=new T.Box3().setFromObject(this.model),s=b.getBoundingSphere(new T.Sphere()),c=s.center,r=s.radius*(this.o.pad||1.02),vf=this.cam.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*this.cam.aspect),d=r/Math.sin(Math.min(vf,hf)/2),az=this.o.az==null?.5:this.o.az,el=this.o.el==null?.26:this.o.el;
+ this.c=c.clone();this.d=d;this.cam.position.set(c.x+Math.sin(az)*Math.cos(el)*d,c.y+Math.sin(el)*d,c.z+Math.cos(az)*Math.cos(el)*d);this.look=c.clone();this.look.y+=(this.o.lookY||0);this.cam.lookAt(this.look);
+ this.key.position.set(c.x+r*1.2,c.y+r*2.2,c.z+r*1.4);this.key.target.position.copy(c);var sc=this.key.shadow.camera;sc.left=sc.bottom=-r*1.5;sc.right=sc.top=r*1.5;sc.near=.5;sc.far=r*8;sc.updateProjectionMatrix();
+ if(this.o.manual&&!this.focusSet){this.focus=this.overview();this.curP=this.focus.p.clone();this.curT=this.focus.t.clone();this.focusSet=true}else if(this.o.manual&&this.focus&&this.focus.name==='overview'){this.focus=this.overview()}};
+View.prototype.overview=function(){var t=new T.Vector3(0,.95,-.5),d=4.3/(Math.tan(this.cam.fov*Math.PI/360)*this.cam.aspect);d=Math.max(d,7);return{name:'overview',p:new T.Vector3(.4,2.4+d*.06,t.z+d),t:t}};
+View.prototype.draw=function(){var R=this.R;R.setSize(this.w,this.h,false);if(this.o.manual&&this.curP){this.cam.position.copy(this.curP);this.cam.lookAt(this.curT)}this.wrap.rotation.y=this.yaw;R.render(this.scene,this.cam);this.ctx.clearRect(0,0,this.w,this.h);this.ctx.drawImage(R.domElement,0,0,this.w,this.h)};
+View.prototype.tick=function(){var lim=this.o.limit;if(this.spin)this.target+=.014;if(this.live&&!this.drag&&!reduce&&!this.o.manual)this.target+=.0018;if(lim)this.target=Math.max(-lim,Math.min(lim,this.target));
+ this.yaw+=(this.target-this.yaw)*.09;var moving=Math.abs(this.target-this.yaw)>.0015;if(this.o.manual&&this.focus){this.curP.lerp(this.focus.p,.07);this.curT.lerp(this.focus.t,.07);moving=moving||this.curP.distanceTo(this.focus.p)>.01}
+ this.draw();if(!this.live&&!this.spin&&!moving){this.stop()}};
+View.prototype.play=function(){if(this.raf||!this.ready)return;var s=this,l=function(){s.tick();if(s.raf)s.raf=requestAnimationFrame(l)};s.raf=requestAnimationFrame(l)};
+View.prototype.stop=function(){if(this.raf){cancelAnimationFrame(this.raf);this.raf=0}};
+View.prototype.goto=function(n){var P=this.o.presets||{},v=P[n];if(!v){this.focus=this.overview()}else{this.focus={name:n,p:new T.Vector3(v[0],v[1],v[2]),t:new T.Vector3(v[3],v[4],v[5])}}this.target=0;this.play()};
+View.prototype.attach=function(){var v=this,el=this.canvas,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){try{v.init();v.draw();v.visible=true;if(v.live)v.play()}catch(err){console.warn('3D view failed',err);el.parentNode.classList.add('no3d')}}else{v.visible=false;v.stop()}})},{rootMargin:'160px'});io.observe(el);
+ new ResizeObserver(function(){if(v.ready&&v.visible){v.size();v.draw()}}).observe(el);
+ if(this.o.hover){var card=el.closest('[data-card],.tile,.stage');card.addEventListener('pointerenter',function(){if(!v.ready||reduce)return;v.spin=true;v.play()});card.addEventListener('pointerleave',function(){v.spin=false;v.target=v.base+Math.round((v.target-v.base)/(Math.PI*2))*Math.PI*2;v.play()})}
+ if(this.o.drag){var sx=0,dn=false;el.addEventListener('pointerdown',function(e){dn=true;v.drag=true;sx=e.clientX;el.setPointerCapture(e.pointerId);el.style.cursor='grabbing'});el.addEventListener('pointermove',function(e){if(!dn)return;v.target+=(e.clientX-sx)*.009;sx=e.clientX;v.play()});var up=function(){dn=false;v.drag=false;el.style.cursor='grab'};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.style.cursor='grab'}};
+
+/* ================= hero ================= */
+function initHero(state){var canvas=$('#hero-canvas'),hero=canvas.parentNode,R;
+ try{R=new T.WebGLRenderer({canvas:canvas,antialias:!isSmall(),powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('no3d');return}
+ setupRenderer(R);R.toneMappingExposure=1.15;var scene=new T.Scene();scene.background=C('#17110d');scene.environment=makeEnv(R);
+ var cam=new T.PerspectiveCamera(32,1,.1,120);
+ var fl=new T.Mesh(new T.PlaneGeometry(60,40),new T.MeshStandardMaterial({color:C('#ffffff'),map:floorTex(),roughness:.38,envMapIntensity:.5}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);
+ var wall=new T.Mesh(new T.PlaneGeometry(60,14),mPlain('#2d231c',.95));wall.position.set(0,7,-2.4);wall.receiveShadow=true;scene.add(wall);
+ var sl=new T.InstancedMesh(box(.07,3.6,.1),mWood('#4B3224'),70),dm=new T.Object3D(),n=0;for(var i=-35;i<35;i++){if(Math.abs(i*.15)<1.6)continue;dm.position.set(i*.15,1.8,-2.32);dm.updateMatrix();sl.setMatrixAt(n++,dm.matrix)}sl.count=n;sl.receiveShadow=true;scene.add(sl);
+ var ah=1.9,as=new T.Shape();as.moveTo(-1.25,0);as.lineTo(1.25,0);as.lineTo(1.25,ah);as.absarc(0,ah,1.25,0,Math.PI,false);as.lineTo(-1.25,0);
+ var gt=ctex(256,256,function(x,w,h){var g=x.createRadialGradient(w/2,h*.45,10,w/2,h*.5,w*.7);g.addColorStop(0,'#fff0cf');g.addColorStop(.5,'#f2c27a');g.addColorStop(1,'#b8782f');x.fillStyle=g;x.fillRect(0,0,w,h)});gt.wrapS=gt.wrapT=T.ClampToEdgeWrapping;
+ var arch=new T.Mesh(new T.ShapeGeometry(as,24),new T.MeshBasicMaterial({map:gt,toneMapped:false}));arch.position.set(0,0,-2.3);scene.add(arch);
+ var fr=new T.Mesh(new T.ShapeGeometry(as,24),mGold());fr.scale.set(1.07,1.04,1);fr.position.set(0,0,-2.33);scene.add(fr);
+ var rg=rug(2.9,'#BFAE95');scene.add(rg);
+ var sg=new T.Group(),s=sofa({seats:3,fabric:'boucle',pillows:['#B07A4A','#4A3326']});sg.add(s);sg.scale.setScalar(1.22);scene.add(sg);
+ var ct=coffeeTable();ct.position.set(0,0,1.95);ct.scale.setScalar(1.1);scene.add(ct);var lp=floorLamp();lp.position.set(2.8,0,-1.1);scene.add(lp);
+ var pot=new T.Group();put(pot,cyl(.22,.17,.4,24),mPlain('#8a6a4a',.6),0,.2,0);for(var j=0;j<9;j++){var lf=put(pot,new T.SphereGeometry(.1,10,8),mPlain('#55633f',.7),Math.cos(j)*.14,.8+(j%3)*.25,Math.sin(j)*.14);lf.scale.set(.5,2.2,.5);lf.rotation.z=Math.cos(j)*.4;lf.rotation.x=Math.sin(j)*.4}pot.position.set(-3.1,0,-1.4);scene.add(pot);
+ scene.add(new T.HemisphereLight(C('#e8d3b3'),C('#2a1d14'),.4));
+ var sp=new T.SpotLight(C('#ffe2b8'),2.4,0,.6,.85,1);sp.position.set(-3.4,5.6,4);sp.target.position.set(0,.5,0);sp.castShadow=true;sp.shadow.mapSize.set(isSmall()?512:1024,isSmall()?512:1024);sp.shadow.bias=-.0004;sp.shadow.normalBias=.03;scene.add(sp,sp.target);
+ var back=new T.PointLight(C('#ffb868'),1.4,9);back.position.set(0,2,-1.5);scene.add(back);var rim=new T.DirectionalLight(C('#f2c58b'),.6);rim.position.set(3,3,-3);scene.add(rim);
+ var pc=isSmall()?60:130,pg=new T.BufferGeometry(),pp=new Float32Array(pc*3);for(var q=0;q<pc;q++){pp[q*3]=(Math.random()-.5)*9;pp[q*3+1]=Math.random()*4;pp[q*3+2]=(Math.random()-.5)*5}pg.setAttribute('position',new T.BufferAttribute(pp,3));
+ var pts=new T.Points(pg,new T.PointsMaterial({color:C('#ffd9a0'),size:.04,transparent:true,opacity:.7,blending:T.AdditiveBlending,depthWrite:false}));scene.add(pts);
+ var mx=0,my=0,tx=0,ty=0,drag={yaw:0,t:0},vis=true,raf=0,intro={v:reduce?1:0};state.intro=intro;var W=1,H=1;
+ function size(){var r=hero.getBoundingClientRect();W=Math.max(2,r.width);H=Math.max(2,r.height);R.setPixelRatio(Math.min(devicePixelRatio||1,isSmall()?1.5:2));R.setSize(W,H,false);var a=W/H;cam.aspect=a;
+  var vf=cam.fov*Math.PI/180,d=Math.max(6.6,2.45/(Math.tan(vf/2)*a));state.d=d;cam.clearViewOffset();cam.updateProjectionMatrix();
+  if(W>900){cam.setViewOffset(W,H,-W*.17,0,W,H)}else{cam.setViewOffset(W,H,0,-H*.2,W,H)}}
+ size();new ResizeObserver(size).observe(hero);
+ addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;hero.style.setProperty('--mx',e.clientX+'px');hero.style.setProperty('--my',(e.clientY-hero.getBoundingClientRect().top)+'px')},{passive:true});
+ var dn=false,sx=0;canvas.addEventListener('pointerdown',function(e){dn=true;sx=e.clientX;canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'});canvas.addEventListener('pointermove',function(e){if(!dn)return;drag.yaw=Math.max(-1.4,Math.min(1.4,drag.yaw+(e.clientX-sx)*.008));sx=e.clientX});
+ var rel=function(){dn=false;canvas.style.cursor='grab';if(window.gsap)gsap.to(drag,{yaw:0,duration:1.8,delay:1.2,ease:'power3.out',overwrite:true})};canvas.addEventListener('pointerup',rel);canvas.addEventListener('pointercancel',rel);
+ function frame(t){raf=0;if(!vis||document.hidden)return;var time=t*.001,iv=intro.v;tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
+  sg.rotation.y=-.3+tx*.22+drag.yaw+state.scroll*.9+(1-iv)*-1.1+Math.sin(time*.45)*.03;sg.position.y=(1-iv)*-.15;
+  var d=state.d-state.scroll*1.4;cam.position.set(tx*.4,1.55-ty*.12+state.scroll*.2,d);cam.lookAt(tx*.2,.8,0);
+  back.intensity=(1.1+Math.sin(time*1.3)*.12)*iv;sp.intensity=2.4*Math.min(1,iv*1.3);var ps=pg.attributes.position.array;for(var k=0;k<pc;k++){ps[k*3+1]+=.0014;if(ps[k*3+1]>4)ps[k*3+1]=0;ps[k*3]+=Math.sin(time+k)*.0006}pg.attributes.position.needsUpdate=true;
+  R.render(scene,cam);raf=requestAnimationFrame(frame)}
+ function go(){if(!raf)raf=requestAnimationFrame(frame)}
+ new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)go()}).observe(hero);document.addEventListener('visibilitychange',go);go();
+ canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();document.documentElement.classList.add('no3d')})}
+
+/* ================= content ================= */
+var COLLECTIONS=[
+ {t:'Luxury Sofas',d:'Deep, generous seating in bouclé, velvet and linen.',b:function(){return sofa({seats:3,fabric:'boucle'})},az:.55},
+ {t:'Bedroom Furniture',d:'Beds and bedside tables in hand-finished wood.',b:bedroomCard,az:.4,pad:1.0},
+ {t:'Wedding Furniture',d:'Complete bridal sets, planned as one room.',b:weddingSet,az:.25,pad:.9,el:.3},
+ {t:'Dining Room Furniture',d:'Tables and chairs made for long evenings.',b:dining,az:.5},
+ {t:'Custom-Made Furniture',d:'Your size, fabric and finish, built to order.',b:customCard,az:.6},
+ {t:'Living Room Collections',d:'Sofas, accent chairs and tables that work as one scene.',b:living,az:.4,pad:.95}];
+var WED=[
+ {k:'overview',t:'Complete bedroom sets',d:'Bed, side tables, dressing table and wardrobe made to match.'},
+ {k:'bed',t:'Luxury wedding beds',d:'Tall tufted headboards with gold detailing.'},
+ {k:'dressing',t:'Dressing tables',d:'Round mirror, drawers and a matching stool.'},
+ {k:'wardrobe',t:'Wardrobes',d:'Three-door storage with a mirrored centre panel.'},
+ {k:'side',t:'Side tables',d:'Bedside pairs with a drawer and gold legs.'},
+ {k:'overview',t:'Complete bridal collections',d:'Every piece designed to sit together in one room.'}];
+var WHY=[
+ ['Premium Quality Materials','Solid wood frames, dense foam and fabrics chosen to last.','<path d="M12 3l8 6-8 12L4 9z"/><path d="M4 9h16M9 9l3 12 3-12"/>'],
+ ['Expert Craftsmanship','Every frame and cushion is built and finished by skilled hands.','<path d="M14 5l5 5-9 9H5v-5z"/><path d="M12 7l5 5"/>'],
+ ['Custom Furniture Designs','Made to your size, design, material and colour.','<path d="M4 18L18 4l2 2L6 20H4z"/><path d="M4 12v-2M8 8V6"/>'],
+ ['Modern &amp; Traditional Styles','Clean contemporary lines or classic detailing.','<rect x="4" y="4" width="7" height="7"/><circle cx="16.500" cy="7.500" r="3.500"/><path d="M4 20l3.500-7 3.500 7z"/><rect x="14" y="14" width="6" height="6" rx="1"/>'],
+ ['Showroom Display Available','See, sit on and compare pieces before you order.','<path d="M4 9l1.500-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0M10 20v-5h4v5"/>'],
+ ['Made with Attention to Detail','Stitching, joinery and finish checked on every piece.','<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M8 10.500l2 2 3.500-4"/>']];
+var GAL=[
+ {t:'Heritage sofa',c:'Sofas',a:'4/5',b:function(){return sofa({seats:3,fabric:'boucle'})},az:.6},
+ {t:'Bridal suite',c:'Wedding sets',a:'1/1',b:weddingSet,az:.3,pad:.92,dark:1},
+ {t:'Eight-seat dining',c:'Dining',a:'4/3',b:dining,az:.5},
+ {t:'Velvet armchair',c:'Custom',a:'3/4',b:function(){return armchair({fabric:'forest'})},az:.7,dark:1},
+ {t:'Mirror dressing table',c:'Wedding sets',a:'1/1',b:dressing,az:.3},
+ {t:'Three-door wardrobe',c:'Bedroom',a:'3/5',b:wardrobe,az:.45,dark:1},
+ {t:'Cocoa two-seater',c:'Custom',a:'4/3',b:function(){return sofa({seats:2,fabric:'cocoa',legs:'walnut'})},az:-.5},
+ {t:'Tufted wedding bed',c:'Wedding sets',a:'4/3',b:bed,az:.6,dark:1},
+ {t:'Bedside pair',c:'Bedroom',a:'1/1',b:pair,az:.5}];
+var REV=[
+ ['The sofa arrived exactly the size we drew on the floor plan. The fabric looks even better in the room than it did in the showroom.','Customer name','City'],
+ ['We ordered a full bridal bedroom set. Every piece matched, from the headboard to the dressing table mirror.','Customer name','City'],
+ ['I brought a photo of a dining table I liked and they built it in a darker finish with six chairs. Very happy with it.','Customer name','City'],
+ ['Easy to talk to, clear on timing and careful with the details. The bed frame feels solid.','Customer name','City']];
+
+/* ================= UI ================= */
+function bindConfig(){$$('[data-cfg]').forEach(function(el){var k=el.dataset.cfg;if(k==='year')el.textContent=new Date().getFullYear();else if(CONFIG[k]!=null)el.textContent=CONFIG[k]});
+ $$('[data-wa]').forEach(function(a){a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});$$('[data-social]').forEach(function(a){a.href=CONFIG.socials[a.dataset.social]||'#contact';a.target='_blank';a.rel='noopener'})}
+function initHeader(){var h=$('.site-header'),f=function(){h.classList.toggle('scrolled',scrollY>40)};f();addEventListener('scroll',f,{passive:true});
+ var b=$('#burger'),m=$('#mnav'),root=document.documentElement,set=function(o){root.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');m.setAttribute('aria-hidden',!o)};
+ b.addEventListener('click',function(){set(!root.classList.contains('menu-open'))});$$('a',m).forEach(function(a){a.addEventListener('click',function(){set(false)})});addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});addEventListener('resize',function(){if(innerWidth>1060)set(false)})}
+function buildContent(){
+ $('#cards').innerHTML=COLLECTIONS.map(function(c,i){return '<article class="card" data-card data-reveal><div class="stage"><canvas id="cc'+i+'" role="img" aria-label="3D model: '+c.t+'"></canvas></div><div class="card-body"><h3>'+c.t+'</h3><p>'+c.d+'</p><a class="arrow-link" data-wa="Hello! I\'d like to see your '+c.t+' collection." href="#contact">View Collection <i></i></a></div></article>'}).join('');
+ $('#wed-list').innerHTML=WED.map(function(w,i){return '<li><button type="button" data-k="'+w.k+'" aria-pressed="'+(i===0)+'"><h3>'+w.t+'</h3><p>'+w.d+'</p><span aria-hidden="true">+</span></button></li>'}).join('');
+ $('#why').innerHTML=WHY.map(function(w){return '<article data-reveal><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+w[2]+'</svg></div><h3>'+w[0]+'</h3><p>'+w[1]+'</p></article>'}).join('');
+ $('#masonry').innerHTML=GAL.map(function(g,i){return '<figure class="tile'+(g.dark?' dark':'')+'" data-reveal><div class="stage" style="aspect-ratio:'+g.a+'"><canvas id="gt'+i+'" role="img" aria-label="3D render: '+g.t+'"></canvas></div><figcaption><b>'+g.t+'</b><span>'+g.c+' &middot; sample render</span></figcaption></figure>'}).join('');
+ $('#scroller').innerHTML=REV.map(function(r){return '<figure class="quote" style="margin:0" data-reveal><span class="mark" aria-hidden="true">&ldquo;</span><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>'+r[0]+'</blockquote><footer><span><b>'+r[1]+'</b>'+r[2]+'</span><span class="ph">Placeholder</span></footer></figure>'}).join('')}
+function initScroller(){var s=$('#scroller'),step=function(d){var c=s.firstElementChild;s.scrollBy({left:d*(c.getBoundingClientRect().width+19),behavior:reduce?'auto':'smooth'})};$('#t-prev').onclick=function(){step(-1)};$('#t-next').onclick=function(){step(1)};s.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)})}
+function initCursor(){if(!fine||reduce)return;var c=$('.cursor');c.hidden=false;var x=-80,y=-80,cx=x,cy=y;addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY},{passive:true});(function l(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.transform='translate3d('+cx+'px,'+cy+'px,0) translate(-50%,-50%)';requestAnimationFrame(l)})();document.addEventListener('pointerover',function(e){c.classList.toggle('is-link',!!e.target.closest('a,button,[data-card],.tile'))});
+ $$('.btn').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.12)+'px,'+((e.clientY-r.top-r.height/2)*.2)+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});
+ var fin=$('.final');fin.addEventListener('pointermove',function(e){var r=fin.getBoundingClientRect();fin.style.setProperty('--fx',((e.clientX-r.left)/r.width-.5)*50+'px');fin.style.setProperty('--fy',((e.clientY-r.top)/r.height-.5)*40+'px')})}
+
+/* customizer */
+function initCustomizer(){var st={seats:3,fab:'boucle',leg:'gold'},cv=$('#cfg-canvas');
+ var v=new View(cv,function(){return sofa({seats:st.seats,fabric:st.fab,legs:st.leg})},{az:.55,el:.22,live:true,drag:true,pad:1.0});v.attach();
+ var fw=$('#cfg-fab'),lw=$('#cfg-leg');
+ fw.innerHTML=Object.keys(FAB).map(function(k){return '<button type="button" data-k="'+k+'" aria-label="'+FABN[k]+'" aria-pressed="'+(k===st.fab)+'"><i style="background:'+FAB[k]+'"></i></button>'}).join('');
+ lw.innerHTML=Object.keys(LEGN).map(function(k){return '<button type="button" data-k="'+k+'" aria-label="'+LEGN[k]+'" aria-pressed="'+(k===st.leg)+'"><i style="background:'+({gold:'linear-gradient(135deg,#E2C48A,#B08A3E)',walnut:'#4B3224',black:'#1a1816'}[k])+'"></i></button>'}).join('');
+ function upd(){var w=Math.round((st.seats*.74+.54)*100),sum=st.seats+'-seater, '+FABN[st.fab]+', '+LEGN[st.leg]+' legs';$('#cfg-dim').textContent='W '+w+' cm';$('#cfg-fab-name').textContent=FABN[st.fab];$('#cfg-leg-name').textContent=LEGN[st.leg];$('#cfg-sum').textContent=sum;
+  var a=$('#cfg-cta');a.href=wa("Hello! I'd like a custom sofa: "+sum+" (width about "+w+" cm).");a.target='_blank';a.rel='noopener';
+  $$('#cfg-size button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.v===st.seats)});$$('button',fw).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===st.fab)});$$('button',lw).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===st.leg)});
+  if(v.ready){v.setModel(sofa({seats:st.seats,fabric:st.fab,legs:st.leg}));if(!v.raf)v.draw()}}
+ $('#cfg-size').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.seats=+b.dataset.v;upd()});
+ fw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.fab=b.dataset.k;upd()});lw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.leg=b.dataset.k;upd()});upd()}
+
+/* 3D views */
+function initViews(){
+ COLLECTIONS.forEach(function(c,i){new View($('#cc'+i),c.b,{az:c.az,pad:c.pad||1.02,el:c.el,hover:true,yaw:0}).attach()});
+ GAL.forEach(function(g,i){new View($('#gt'+i),g.b,{az:g.az,pad:g.pad||1.02,hover:true}).attach()});
+ initCustomizer();
+ var wv=new View($('#wed-canvas'),weddingRoom,{manual:true,live:true,drag:true,limit:.6,fov:32,shadow:.3,
+  presets:{bed:[0,1.9,3.8,0,.85,-.8],dressing:[3.5,1.8,2.3,2.95,.95,-1.1],wardrobe:[-3.7,1.9,2.4,-3.15,1.1,-1.1],side:[2.2,1.5,1.7,1.5,.5,-1.2]}});wv.attach();
+ $('#wed-list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#wed-list button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});if(wv.ready)wv.goto(b.dataset.k)});
+ new View($('#sho-a'),showFloor,{az:.2,el:.22,hover:true,pad:.95}).attach();
+ new View($('#sho-b'),living,{az:-.4,hover:true,pad:.92}).attach();
+ new View($('#sho-c'),dining,{az:-.5,hover:true}).attach()}
+
+/* motion */
+function initMotion(state){var g=window.gsap;g.registerPlugin(ScrollTrigger);document.documentElement.classList.add('js-anim');
+ if(!reduce){var tl=g.timeline({defaults:{ease:'power3.out'}});tl.from('.hero .line>span',{yPercent:115,duration:1.3,stagger:.14},.15).from('.hero [data-in]',{y:26,opacity:0,duration:1,stagger:.12},.5);if(state.intro)tl.to(state.intro,{v:1,duration:2.6,ease:'power2.inOut'},0)}else if(state.intro)state.intro.v=1;
+ if(!reduce){ScrollTrigger.batch('[data-reveal]',{start:'top 90%',once:true,onEnter:function(els){g.to(els,{y:0,opacity:1,duration:1.1,stagger:.1,ease:'power3.out',overwrite:true})}});
+  $$('[data-parallax]').forEach(function(el){var s=parseFloat(el.dataset.parallax)||.1;g.to(el,{y:function(){return -s*innerHeight},ease:'none',scrollTrigger:{trigger:el.closest('section'),start:'top bottom',end:'bottom top',scrub:true}})});
+  g.to('.hero-copy',{yPercent:-14,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})}
+ ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',scrub:true,onUpdate:function(s){state.scroll=s.progress}});
+ addEventListener('load',function(){ScrollTrigger.refresh()})}
+
+/* boot */
+var state={scroll:0,d:6.6};
+bindConfig();initHeader();buildContent();initScroller();initCursor();
+if(T&&window.WebGLRenderingContext){try{initHero(state);initViews()}catch(e){console.warn(e);document.documentElement.classList.add('no3d')}}else document.documentElement.classList.add('no3d');
+if(window.gsap&&window.ScrollTrigger)initMotion(state);else if(state.intro)state.intro.v=1;
+})();
+</script>
+
+</body></html>
